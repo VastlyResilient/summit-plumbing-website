@@ -1,0 +1,62 @@
+/* About page variations (review page only, 2026-12-09). Summit tokens from site.css.
+   A after Lateral (framer33-lateral: sticky sidebar scroll-spy); B after Fabrica (framer33-fabrica: bento grid). */
+.vsec .pill{margin-left:0}
+
+/* B: everything at a glance (bento) */
+.ab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;grid-auto-flow:dense}
+.ab-t{border-radius:24px;background:var(--sand-1);padding:28px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ab-t > .mono{color:var(--muted)}
+.ab-story{grid-column:span 2;grid-row:span 2;gap:16px;padding:40px}
+.ab-story h2{font:400 56px/1 var(--serif);letter-spacing:-.03em}
+.ab-story p{font-size:17px;line-height:1.55;color:var(--body)}
+.ab-story .ab-lead{font:400 25px/1.3 var(--serif);color:var(--ink)}
+.ab-photo{grid-column:span 2;padding:0;position:relative;overflow:hidden;min-height:300px}
+.ab-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ab-photo .mono{position:absolute;left:16px;bottom:16px;padding:8px 12px;border-radius:999px;background:rgba(250,243,233,.9);color:var(--ink)}
+.ab-fig{justify-content:space-between}
+.ab-fig b{font:400 88px/.9 var(--serif);letter-spacing:-.04em;margin-top:24px}
+.ab-fig span{color:var(--body)}
+.ab-prom .mono{color:var(--blue);margin-top:-36px;align-self:flex-end}
+.ab-prom h3{font:400 26px/1.1 var(--serif);letter-spacing:-.02em;margin-top:12px}
+.ab-prom p{font-size:15px;line-height:1.5;opacity:.85}
+.ab-prom.dark{background:var(--ink);color:var(--cream)}
+.ab-prom.dark .ichip{background:rgba(250,243,233,.12);color:var(--cream)}
+.ab-prom.dark .mono{color:#7cc0f2}
+.ab-facts{grid-column:span 2}
+.ab-facts dl div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ab-facts dl div:last-child{border-bottom:0}
+.ab-facts dt{font:600 13px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.ab-facts dd{font-size:16px;line-height:1.4}
+.ab-hours p:not(.mono){display:flex;flex-direction:column;font:400 22px/1.2 var(--serif);margin-top:8px}
+.ab-hours b{font:600 12px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.ab-area ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.ab-area li{padding:6px 10px;border-radius:999px;background:var(--cream);font-size:14px}
+.ab-area .ul{align-self:flex-start;margin-top:auto}
+.ab-quote{grid-column:span 2;background:var(--cream);box-shadow:inset 0 0 0 1.5px var(--line);justify-content:space-between;gap:24px;padding:36px}
+.ab-quote p{font:400 26px/1.3 var(--serif);letter-spacing:-.01em}
+.ab-cta{grid-column:span 2;background:var(--ink);color:var(--cream);flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:36px}
+.ab-cta img{width:min(46%,240px);height:auto}
+.ab-cta > div{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.ab-cta .pill{background:var(--cream);color:var(--ink)}
+.ab-tel{border-bottom:1px solid rgba(250,243,233,.5);font-weight:500}
+.ab .ab-t[data-r]:nth-child(4n+2){transition-delay:.08s}
+.ab .ab-t[data-r]:nth-child(4n+3){transition-delay:.16s}
+.ab .ab-t[data-r]:nth-child(4n){transition-delay:.24s}
+.ab-faq{margin-top:64px}
+
+@media (max-width:1099.98px){
+  .ab{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:809.98px){
+  .ab{grid-template-columns:1fr 1fr;gap:12px}
+  .ab-t{padding:20px;border-radius:20px}
+  .ab-story,.ab-photo,.ab-facts,.ab-quote,.ab-cta,.ab-prom,.ab-area,.ab-hours{grid-column:1/-1;grid-row:auto}
+  .ab-story{padding:26px 22px}
+  .ab-story h2{font-size:40px}
+  .ab-story .ab-lead{font-size:21px}
+  .ab-photo{min-height:240px}
+  .ab-fig b{font-size:60px;margin-top:12px}
+  .ab-facts dl div{grid-template-columns:1fr;gap:2px}
+  .ab-quote{padding:24px}.ab-quote p{font-size:21px}
+  .ab-cta{flex-direction:column;align-items:flex-start;padding:28px}
+}

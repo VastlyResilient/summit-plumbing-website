@@ -1,0 +1,60 @@
+/* Film landing variation: the Flow film opens full screen (an opening title, nothing over it), then settles into a frame
+   beside the words. Only transform / clip-path / opacity move; the film plays once and stops, so nothing draws at rest. */
+.fh{height:calc(100vh - var(--navh));height:calc(100svh - var(--navh));padding:0 16px 16px;position:relative;display:flex}
+.fh-stage{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);align-items:center;gap:48px;padding-left:32px}
+.fh-copy{max-width:600px;position:relative;z-index:1}
+.fh .kicker{color:var(--blue);text-shadow:none}
+.fh h1,.fh .wf-top{font-size:92px;line-height:.86em;letter-spacing:-.04em;color:var(--ink)}
+.fh h1 em,.fh .wf-top em{font-style:italic}
+.fh .wf-top{font-family:var(--serif);font-weight:400}
+.fh .wfill h1.wf-base{color:rgba(0,31,63,.06);-webkit-text-stroke:1px rgba(0,31,63,.35)}
+.fh .sub{color:var(--ink);text-shadow:none;max-width:460px;opacity:.86}
+.fh-acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:32px}
+.fh-acts .pill{margin-left:0}
+.fh-tel{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(0,31,63,.25);padding-bottom:2px}
+.fh-tel svg{width:18px;height:18px}
+.fh-rating{margin-top:28px;font-size:15px;color:var(--ink);opacity:.8}
+.fh-rating .stars{color:var(--blue);margin-right:8px}
+.fh-slot{width:100%}
+
+/* the film: laid out at full stage size so it is crisp while big; settled = scaled down into the slot */
+.fh-film{position:absolute;inset:0;margin:0;z-index:2;overflow:hidden;border-radius:calc(12px / var(--s,1));background:#cdbca3;
+  transform-origin:0 0;transform:translate3d(var(--tx,0),var(--ty,0),0) scale(var(--s,1));will-change:transform}
+.fh-film video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.fh.go .fh-film{transition:transform 1.5s cubic-bezier(.7,0,.2,1),clip-path 1.5s cubic-bezier(.7,0,.2,1),border-radius 1.5s cubic-bezier(.7,0,.2,1)}
+.fh.go .fh-copy{transition:none}
+html:not(.js) .fh-film{inset:auto 0 auto auto;top:50%;width:56%;aspect-ratio:16/9;transform:translateY(-50%)}
+
+.fh-skip{position:absolute;left:20px;bottom:20px;z-index:3;height:36px;padding:0 16px;border:0;border-radius:18px;background:rgba(250,243,233,.82);
+  color:var(--ink);font:500 13px/1 var(--sans);letter-spacing:.02em;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity .4s}
+.fh.set .fh-skip,html:not(.js) .fh-skip{opacity:0;pointer-events:none}
+.fh-play{position:absolute;left:50%;top:50%;z-index:3;width:72px;height:72px;margin:-36px 0 0 -36px;border:0;border-radius:50%;display:grid;place-items:center;
+  background:rgba(250,243,233,.88);color:var(--ink);cursor:pointer;opacity:0;pointer-events:none;transform:scale(calc(1 / var(--s,1)));transition:opacity .3s;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(0,22,44,.18)}
+.fh-play svg{width:28px;height:28px;margin-left:3px}
+.fh.tap .fh-play{opacity:1;pointer-events:auto}
+/* while the film is the title, the words wait (they rise when it settles) */
+.js .fh:not(.set) .fh-copy{opacity:0;pointer-events:none}
+
+/* ---------- tablet ---------- */
+@media (max-width:1199.98px){
+  .fh h1,.fh .wf-top{font-size:72px}
+  .fh-stage{gap:32px;padding-left:16px}
+}
+/* ---------- phone: 9:16 film; settled = the logo band at the top, the words below ---------- */
+@media (max-width:809.98px){
+  .fh{padding:0 12px 12px}
+  .fh-stage{display:flex;flex-direction:column;justify-content:flex-end;padding:0}
+  .fh-copy{padding:0 8px 4px}
+  .fh-slot{display:none}
+  .fh h1,.fh .wf-top{font-size:46px}
+  .fh .kicker{margin-bottom:12px}
+  .fh .sub{font-size:15px;line-height:21px;margin-top:14px}
+  .fh-acts{margin-top:18px;gap:10px 18px}
+  .fh-acts .pill{height:44px;padding:0 20px}
+  .fh-rating{margin-top:14px;font-size:14px}
+  .fh-film{transform-origin:50% 0;clip-path:inset(var(--ct,0px) 0 var(--cb,0px) 0 round calc(12px / var(--s,1)))}
+  .fh-film video{object-position:64% 50%}
+  .fh-skip{left:12px;bottom:12px}
+}
+@media (prefers-reduced-motion:reduce){.fh.go .fh-film{transition:none}}
